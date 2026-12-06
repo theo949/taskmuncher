@@ -45,20 +45,16 @@ Every clock time the user reads (the brief, card bullets, notes, questions, emai
 
 ## Choices (typed, inline, never popups)
 - Every choice is typed in the style of the card menu. Never use AskUserQuestion, never a popup.
-- **One option per line, always.** Every menu in every Task Muncher skill is written with each option on its own line, never several options on one line joined by ` · `. Where a skill file shows a menu on one line with ` · ` between the options (for example `① A · ② B`), that is only shorthand: in the chat, put each option on its own line with its circled digit, in order, with no blank lines between the options.
 - A question is the closing reply of its turn: the facts first, one short question line when needed, a blank line, the menu line, a blank line, the prompt line (see **The card menu**).
 - Up to 4 options. The recommended option goes first, with no tag. The last option is `Skip` (changes nothing, the question comes back next time) or, for yes/no, the "no" answer. Yes/no questions have exactly two options and no Skip.
 - Question lines are short and never repeat an option label. A number that is not on the line gets one line (`There are only 3 options.`), changes nothing and waits. Reading the reply works as for the card menu.
 
 ## The card menu (typed, up to 4 numbered options)
-The card question is typed, like every choice in the review (see **Choices**). The menu (one option per line), followed by the prompt line below it, ends the card's message (see **Card blocks**), in plain text with no code formatting, and the user answers by typing a number.
+The card question is typed, like every choice in the review (see **Choices**). The menu line, followed by the prompt line below it, ends the card's message (see **Card blocks**), in plain text with no code formatting, and the user answers by typing a number.
 
-Up to four options in this order, each on its own line (the cards with a deadline have their own labels, see Step 3.2):
+One line, up to four options in this order (the cards with a deadline have their own labels, see Step 3.2):
 
-① <the work, at most 8 words>
-② Snooze 7d (<Mon D>)
-③ Snooze 30d (<Mon D>)
-④ Skip
+① <the work, at most 8 words> · ② Snooze 7d (<Mon D>) · ③ Snooze 30d (<Mon D>) · ④ Skip
 
 **Label style.** Keep every label short and the same shape:
 - A snooze is always `Snooze <N>d (<Mon D>)`: N is the number of days from today to that date, and the date is the month name and day number with no weekday (`Snooze 7d (Oct 29)`, never `Snooze to Thu Oct 29`).
@@ -68,7 +64,7 @@ Up to four options in this order, each on its own line (the cards with a deadlin
 
 **The numbers.** The options are numbered with the circled digits ①, ②, ③, ④ (and ⑤ onward if ever needed). Each is ONE character (U+2460 and the next ones), so nothing can get lost when the skill is saved or copied. Never use the keycap emoji (a digit followed by invisible characters), a bare digit or a bold digit in their place. The user can still answer by typing 1, 2, 3 or 4.
 
-Under the last option line, after one blank line, comes ONE fixed prompt line, always exactly: `Type 1–<N>, or just tell me what you have in mind.`, where N is the number of options on the line (usually 4). Never reword it, and never add a card number or any other line after it. The option lines and the prompt line are the last lines of the card's message.
+Under the menu line, after one blank line, comes ONE fixed prompt line, always exactly: `Type 1–<N>, or just tell me what you have in mind.`, where N is the number of options on the line (usually 4). Never reword it, and never add a card number or any other line after it. The menu line and the prompt line are the last two lines of the card's message.
 
 - **Roles and numbers.** Each option has a role: the work, the first snooze, the second snooze, Skip. Elsewhere in this skill "slot 1, 2, 3, 4" names the role (work, first snooze, second snooze, Skip), not the typed number. The typed number is the option's position on the line, counted from 1 with no gaps, and Skip is always last. The work comes first on purpose, to push the user to work on the card. There is no star and no "Recommended" label: the position does that.
 - **Options are shown whenever they can be filled.** When a snooze would not fit before the card's deadline, or the due date can't move because it is a fixed date (see Step 3.2), that option is left out and the options after it move up, so the numbers always run 1, 2, 3 (or 1 to 4) in a row and the prompt line shows the real count. Never write a dash or a placeholder, and never leave a gap in the numbers. If the user types a number that is not on the line, answer with one line (`There are only 3 options.`), change nothing and wait for a new answer.
@@ -196,7 +192,7 @@ Trello updates (comments only under the **Comments rule**, form `**YYYY-MM-DD:**
 - `📥 Proposals: A added, B merged, C dismissed, D already handled, E already on the board, F skipped` (only if there were any).
 - `⏭️ Skipped: <N> cards, back tomorrow` (`1 card` for one): the cards the user skipped with Skip, in the menu or in a check-in; only when there were any and the review was not stopped early (a stop uses the `⏸️` line instead). No card links.
 - `🎯 Tomorrow's focus: <1–3 focus items as card links>`.
-- **Learnings come before the wrap-up message:** propose 0–2 new learnings from today (a correction, a rejected action, a pick other than the recommended one) while the last card is still on screen, one at a time, typed: the learning is in that reply and the closing reply is `Save this learning?` with the options `① Remember it` and `② Skip`, one per line. Save only what the user confirms (memory_append `- [stated] <learning>` to `/areas/life-automation-learnings.md`). Nothing is asked after the wrap-up message.
+- **Learnings come before the wrap-up message:** propose 0–2 new learnings from today (a correction, a rejected action, a pick other than the recommended one) while the last card is still on screen, one at a time, typed: the learning is in that reply and the closing reply is `Save this learning?` with the menu `1 Remember it · 2 Skip`. Save only what the user confirms (memory_append `- [stated] <learning>` to `/areas/life-automation-learnings.md`). Nothing is asked after the wrap-up message.
 - **Last line of the wrap-up message, always:** `🎉 Done and dusted! Trello is updating itself. Catch you tomorrow, or sooner.`
 
 **Next step (one parallel batch, right after the wrap-up message):** start the email steps first, one background Agent step per queued email (see **Emails** in `todo-review-actions`), together with the flush of the **Write queue** in the background (the Agent call, which leaves out the cards that have an email step), rewrite the **Card cache** tab (changed rows only, and every row without a `valid_until`; skip the write when nothing changed; a card the user acted on that is still in `In Progress` or `TO DO` gets a NEW row built from what the review knows about it, see **Writing it** in `todo-review-rules`), write the `Last quick check` line if a Quick run has not written it yet, save the `Board marker` once the flush report is in (**Quiet-board shortcut** in `todo-review-rules`), in Full mode refresh the Review prep tab as `todo-review-scan` says, and TaskUpdate. Keep a `Save changes` task open until the flush report is in.
