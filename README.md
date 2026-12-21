@@ -175,7 +175,7 @@ On a paid plan, Task Muncher uses your Claude plan's usage, so check Settings â†
 
 ## Skills in this plugin
 
-`todo` (entry point), `todo-setup`, `todo-review`, `todo-card`, `todo-capture`, `todo-footer`, and the helpers `todo-prioritizer`, `todo-discovery`, `todo-prep`, `todo-review-rules`, `todo-review-actions`, `todo-review-scan`, `todo-review-meetings`, `todo-review-debug`, `todo-offline`, `todo-missed` and `todo-logged`.
+`todo` (entry point), `todo-setup`, `todo-review`, `todo-card`, `todo-capture`, `todo-footer`, and the helpers `todo-prioritizer`, `todo-discovery`, `todo-prep`, `todo-review-rules`, `todo-review-actions`, `todo-review-scan`, `todo-review-meetings`, `todo-offline` and `todo-missed`.
 
 ## License
 
